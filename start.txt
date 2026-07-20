@@ -1,0 +1,171 @@
+first we do the enumeration
+
+╭─samusanc@virtualJob ~ 
+╰─$ sudo nmap -p- --min-rate 1000 192.168.56.101
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-07-20 12:44 CEST
+Nmap scan report for 192.168.56.101
+Host is up (0.00050s latency).
+Not shown: 65531 closed tcp ports (reset)
+PORT     STATE SERVICE
+4242/tcp open  vrml-multi-use
+4243/tcp open  vrml-multi-use
+4244/tcp open  vrml-multi-use
+4245/tcp open  vrml-multi-use
+MAC Address: 08:00:27:F4:78:D7 (Oracle VirtualBox virtual NIC)
+
+Nmap done: 1 IP address (1 host up) scanned in 6.02 seconds
+╭─samusanc@virtualJob ~ 
+╰─$ sudo nmap -p 4242,4243,4244,4245 -sV -sC -O
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-07-20 12:45 CEST
+WARNING: No targets were specified, so 0 hosts scanned.
+Nmap done: 0 IP addresses (0 hosts up) scanned in 0.20 seconds
+╭─samusanc@virtualJob ~ 
+╰─$ sudo nmap -p 4242,4243,4244,4245 -sV -sC -O 192.168.56.101
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-07-20 12:45 CEST
+Nmap scan report for 192.168.56.101
+Host is up (0.00073s latency).
+
+Bug in dicom-ping: no string output.
+PORT     STATE SERVICE         VERSION
+4242/tcp open  ssh             OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)
+| ssh-hostkey: 
+|   256 66:07:c5:13:55:5b:ae:7d:d1:49:a1:e8:de:f1:96:a7 (ECDSA)
+|_  256 05:70:e2:ed:fc:85:40:c6:c6:49:7d:b6:b3:94:5d:5a (ED25519)
+4243/tcp open  vrml-multi-use?
+| fingerprint-strings: 
+|   GenericLines, GetRequest, HTTPOptions, RPCCheck, RTSPRequest: 
+|     [MATRIX] Bobby Newmark 
+|     unauthorized access detected.
+|     [BOBBY] You don't know what you've gotten into: [BOBBY] Input received.
+|     [MATRIX] Bobby Newmark 
+|     unauthorized access detected.
+|     [BOBBY] You don't know what you've gotten into:
+|   NULL: 
+|     [MATRIX] Bobby Newmark 
+|     unauthorized access detected.
+|_    [BOBBY] You don't know what you've gotten into:
+4244/tcp open  vrml-multi-use?
+| fingerprint-strings: 
+|   DNSStatusRequestTCP, GenericLines, GetRequest, HTTPOptions, Help, NULL, RTSPRequest, X11Probe: 
+|     [0;36m [MATRIX] File stream corrupted.
+|     [FSOP] Stream multiplexer v1.2
+|     [FSOP] loader @ 0x58e38e67a3bb
+|_    [FSOP] 1)create 2)write 3)flush 4)quit
+4245/tcp open  vrml-multi-use?
+| fingerprint-strings: 
+|   DNSStatusRequestTCP, GenericLines, GetRequest, HTTPOptions, Help, NULL, RTSPRequest, X11Probe: 
+|     [0;35m [MATRIX] Wintermute. Neuromancer. We are one.
+|     [W/N] You should not exist.
+|_    [W/N] 1)spawn 2)sever 3)inscribe 4)probe 5)merge 6)quit
+3 services unrecognized despite returning data. If you know the service/version, please submit the following fingerprints at https://nmap.org/cgi-bin/submit.cgi?new-service :
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port4243-TCP:V=7.94SVN%I=7%D=7/20%Time=6A5DFC5C%P=x86_64-pc-linux-gnu%r
+SF:(NULL,69,"\[MATRIX\]\x20Bobby\x20Newmark\x20\xe2\x80\x94\x20unauthorize
+SF:d\x20access\x20detected\.\n\[BOBBY\]\x20You\x20don't\x20know\x20what\x2
+SF:0you've\x20gotten\x20into:\x20")%r(GenericLines,EA,"\[MATRIX\]\x20Bobby
+SF:\x20Newmark\x20\xe2\x80\x94\x20unauthorized\x20access\x20detected\.\n\[
+SF:BOBBY\]\x20You\x20don't\x20know\x20what\x20you've\x20gotten\x20into:\x2
+SF:0\[BOBBY\]\x20Input\x20received\.\n\[MATRIX\]\x20Bobby\x20Newmark\x20\x
+SF:e2\x80\x94\x20unauthorized\x20access\x20detected\.\n\[BOBBY\]\x20You\x2
+SF:0don't\x20know\x20what\x20you've\x20gotten\x20into:\x20")%r(GetRequest,
+SF:EA,"\[MATRIX\]\x20Bobby\x20Newmark\x20\xe2\x80\x94\x20unauthorized\x20a
+SF:ccess\x20detected\.\n\[BOBBY\]\x20You\x20don't\x20know\x20what\x20you'v
+SF:e\x20gotten\x20into:\x20\[BOBBY\]\x20Input\x20received\.\n\[MATRIX\]\x2
+SF:0Bobby\x20Newmark\x20\xe2\x80\x94\x20unauthorized\x20access\x20detected
+SF:\.\n\[BOBBY\]\x20You\x20don't\x20know\x20what\x20you've\x20gotten\x20in
+SF:to:\x20")%r(HTTPOptions,EA,"\[MATRIX\]\x20Bobby\x20Newmark\x20\xe2\x80\
+SF:x94\x20unauthorized\x20access\x20detected\.\n\[BOBBY\]\x20You\x20don't\
+SF:x20know\x20what\x20you've\x20gotten\x20into:\x20\[BOBBY\]\x20Input\x20r
+SF:eceived\.\n\[MATRIX\]\x20Bobby\x20Newmark\x20\xe2\x80\x94\x20unauthoriz
+SF:ed\x20access\x20detected\.\n\[BOBBY\]\x20You\x20don't\x20know\x20what\x
+SF:20you've\x20gotten\x20into:\x20")%r(RTSPRequest,EA,"\[MATRIX\]\x20Bobby
+SF:\x20Newmark\x20\xe2\x80\x94\x20unauthorized\x20access\x20detected\.\n\[
+SF:BOBBY\]\x20You\x20don't\x20know\x20what\x20you've\x20gotten\x20into:\x2
+SF:0\[BOBBY\]\x20Input\x20received\.\n\[MATRIX\]\x20Bobby\x20Newmark\x20\x
+SF:e2\x80\x94\x20unauthorized\x20access\x20detected\.\n\[BOBBY\]\x20You\x2
+SF:0don't\x20know\x20what\x20you've\x20gotten\x20into:\x20")%r(RPCCheck,EA
+SF:,"\[MATRIX\]\x20Bobby\x20Newmark\x20\xe2\x80\x94\x20unauthorized\x20acc
+SF:ess\x20detected\.\n\[BOBBY\]\x20You\x20don't\x20know\x20what\x20you've\
+SF:x20gotten\x20into:\x20\[BOBBY\]\x20Input\x20received\.\n\[MATRIX\]\x20B
+SF:obby\x20Newmark\x20\xe2\x80\x94\x20unauthorized\x20access\x20detected\.
+SF:\n\[BOBBY\]\x20You\x20don't\x20know\x20what\x20you've\x20gotten\x20into
+SF::\x20");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port4244-TCP:V=7.94SVN%I=7%D=7/20%Time=6A5DFC5C%P=x86_64-pc-linux-gnu%r
+SF:(NULL,97,"\x1b\[0;36m\x20\x20\[MATRIX\]\x20File\x20stream\x20corrupted\
+SF:.\n\x20\x20\[FSOP\]\x20Stream\x20multiplexer\x20v1\.2\x1b\[0m\n\[FSOP\]
+SF:\x20loader\x20@\x200x58e38e67a3bb\n\n\[FSOP\]\x201\)create\x202\)write\
+SF:x203\)flush\x204\)quit\n>\x20")%r(GenericLines,97,"\x1b\[0;36m\x20\x20\
+SF:[MATRIX\]\x20File\x20stream\x20corrupted\.\n\x20\x20\[FSOP\]\x20Stream\
+SF:x20multiplexer\x20v1\.2\x1b\[0m\n\[FSOP\]\x20loader\x20@\x200x58e38e67a
+SF:3bb\n\n\[FSOP\]\x201\)create\x202\)write\x203\)flush\x204\)quit\n>\x20"
+SF:)%r(GetRequest,97,"\x1b\[0;36m\x20\x20\[MATRIX\]\x20File\x20stream\x20c
+SF:orrupted\.\n\x20\x20\[FSOP\]\x20Stream\x20multiplexer\x20v1\.2\x1b\[0m\
+SF:n\[FSOP\]\x20loader\x20@\x200x58e38e67a3bb\n\n\[FSOP\]\x201\)create\x20
+SF:2\)write\x203\)flush\x204\)quit\n>\x20")%r(HTTPOptions,97,"\x1b\[0;36m\
+SF:x20\x20\[MATRIX\]\x20File\x20stream\x20corrupted\.\n\x20\x20\[FSOP\]\x2
+SF:0Stream\x20multiplexer\x20v1\.2\x1b\[0m\n\[FSOP\]\x20loader\x20@\x200x5
+SF:8e38e67a3bb\n\n\[FSOP\]\x201\)create\x202\)write\x203\)flush\x204\)quit
+SF:\n>\x20")%r(RTSPRequest,97,"\x1b\[0;36m\x20\x20\[MATRIX\]\x20File\x20st
+SF:ream\x20corrupted\.\n\x20\x20\[FSOP\]\x20Stream\x20multiplexer\x20v1\.2
+SF:\x1b\[0m\n\[FSOP\]\x20loader\x20@\x200x58e38e67a3bb\n\n\[FSOP\]\x201\)c
+SF:reate\x202\)write\x203\)flush\x204\)quit\n>\x20")%r(DNSStatusRequestTCP
+SF:,97,"\x1b\[0;36m\x20\x20\[MATRIX\]\x20File\x20stream\x20corrupted\.\n\x
+SF:20\x20\[FSOP\]\x20Stream\x20multiplexer\x20v1\.2\x1b\[0m\n\[FSOP\]\x20l
+SF:oader\x20@\x200x58e38e67a3bb\n\n\[FSOP\]\x201\)create\x202\)write\x203\
+SF:)flush\x204\)quit\n>\x20")%r(Help,97,"\x1b\[0;36m\x20\x20\[MATRIX\]\x20
+SF:File\x20stream\x20corrupted\.\n\x20\x20\[FSOP\]\x20Stream\x20multiplexe
+SF:r\x20v1\.2\x1b\[0m\n\[FSOP\]\x20loader\x20@\x200x58e38e67a3bb\n\n\[FSOP
+SF:\]\x201\)create\x202\)write\x203\)flush\x204\)quit\n>\x20")%r(X11Probe,
+SF:97,"\x1b\[0;36m\x20\x20\[MATRIX\]\x20File\x20stream\x20corrupted\.\n\x2
+SF:0\x20\[FSOP\]\x20Stream\x20multiplexer\x20v1\.2\x1b\[0m\n\[FSOP\]\x20lo
+SF:ader\x20@\x200x58e38e67a3bb\n\n\[FSOP\]\x201\)create\x202\)write\x203\)
+SF:flush\x204\)quit\n>\x20");
+==============NEXT SERVICE FINGERPRINT (SUBMIT INDIVIDUALLY)==============
+SF-Port4245-TCP:V=7.94SVN%I=7%D=7/20%Time=6A5DFC5C%P=x86_64-pc-linux-gnu%r
+SF:(NULL,94,"\x1b\[0;35m\x20\x20\[MATRIX\]\x20Wintermute\.\x20Neuromancer\
+SF:.\x20We\x20are\x20one\.\n\x20\x20\[W/N\]\x20You\x20should\x20not\x20exi
+SF:st\.\x1b\[0m\n\n\[W/N\]\x201\)spawn\x202\)sever\x203\)inscribe\x204\)pr
+SF:obe\x205\)merge\x206\)quit\n>\x20")%r(GenericLines,94,"\x1b\[0;35m\x20\
+SF:x20\[MATRIX\]\x20Wintermute\.\x20Neuromancer\.\x20We\x20are\x20one\.\n\
+SF:x20\x20\[W/N\]\x20You\x20should\x20not\x20exist\.\x1b\[0m\n\n\[W/N\]\x2
+SF:01\)spawn\x202\)sever\x203\)inscribe\x204\)probe\x205\)merge\x206\)quit
+SF:\n>\x20")%r(GetRequest,94,"\x1b\[0;35m\x20\x20\[MATRIX\]\x20Wintermute\
+SF:.\x20Neuromancer\.\x20We\x20are\x20one\.\n\x20\x20\[W/N\]\x20You\x20sho
+SF:uld\x20not\x20exist\.\x1b\[0m\n\n\[W/N\]\x201\)spawn\x202\)sever\x203\)
+SF:inscribe\x204\)probe\x205\)merge\x206\)quit\n>\x20")%r(HTTPOptions,94,"
+SF:\x1b\[0;35m\x20\x20\[MATRIX\]\x20Wintermute\.\x20Neuromancer\.\x20We\x2
+SF:0are\x20one\.\n\x20\x20\[W/N\]\x20You\x20should\x20not\x20exist\.\x1b\[
+SF:0m\n\n\[W/N\]\x201\)spawn\x202\)sever\x203\)inscribe\x204\)probe\x205\)
+SF:merge\x206\)quit\n>\x20")%r(RTSPRequest,94,"\x1b\[0;35m\x20\x20\[MATRIX
+SF:\]\x20Wintermute\.\x20Neuromancer\.\x20We\x20are\x20one\.\n\x20\x20\[W/
+SF:N\]\x20You\x20should\x20not\x20exist\.\x1b\[0m\n\n\[W/N\]\x201\)spawn\x
+SF:202\)sever\x203\)inscribe\x204\)probe\x205\)merge\x206\)quit\n>\x20")%r
+SF:(DNSStatusRequestTCP,94,"\x1b\[0;35m\x20\x20\[MATRIX\]\x20Wintermute\.\
+SF:x20Neuromancer\.\x20We\x20are\x20one\.\n\x20\x20\[W/N\]\x20You\x20shoul
+SF:d\x20not\x20exist\.\x1b\[0m\n\n\[W/N\]\x201\)spawn\x202\)sever\x203\)in
+SF:scribe\x204\)probe\x205\)merge\x206\)quit\n>\x20")%r(Help,94,"\x1b\[0;3
+SF:5m\x20\x20\[MATRIX\]\x20Wintermute\.\x20Neuromancer\.\x20We\x20are\x20o
+SF:ne\.\n\x20\x20\[W/N\]\x20You\x20should\x20not\x20exist\.\x1b\[0m\n\n\[W
+SF:/N\]\x201\)spawn\x202\)sever\x203\)inscribe\x204\)probe\x205\)merge\x20
+SF:6\)quit\n>\x20")%r(X11Probe,94,"\x1b\[0;35m\x20\x20\[MATRIX\]\x20Winter
+SF:mute\.\x20Neuromancer\.\x20We\x20are\x20one\.\n\x20\x20\[W/N\]\x20You\x
+SF:20should\x20not\x20exist\.\x1b\[0m\n\n\[W/N\]\x201\)spawn\x202\)sever\x
+SF:203\)inscribe\x204\)probe\x205\)merge\x206\)quit\n>\x20");
+MAC Address: 08:00:27:F4:78:D7 (Oracle VirtualBox virtual NIC)
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Linux 4.X|5.X
+OS CPE: cpe:/o:linux:linux_kernel:4 cpe:/o:linux:linux_kernel:5
+OS details: Linux 4.15 - 5.8
+Network Distance: 1 hop
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+OS and Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 132.37 seconds
+
+
+The "Pro" CTF WorkflowRunning -p- alongside -sV and -sC in a single command can take a very long time because it tries to run heavy scripts against all 65,535 ports.Most CTF players split it into a two-step process to save time:1.Step 1: Scan all ports quickly:Find the open doors fast.Run a fast stealth scan across all ports to simply see which ones are open:Bashsudo nmap -p- --min-rate 1000 192.168.56.x
+(The --min-rate 1000 tells Nmap to send at least 1,000 packets per second, making it incredibly fast).2.Step 2: Deep enumeration:Target only what you found.Once Step 1 tells you which ports are open (for example, ports 22 and 80), run your heavy scripts only on those specific ports:Bashsudo nmap -p 22,80 -sV -sC -O 192.168.56.x
+
+
